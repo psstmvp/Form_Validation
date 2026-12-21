@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration - Progressive Software Solutions and Training Muvattupuzha</title>
+</head>
+
+<body>
+
+    <h2 align="center"> Registration Form</h2>
+
+    <p align="center">Please complete the registration form carefully.</p>
+
+    <form onsubmit="handleSubmit()">
+        <table border="1" align="center" cellpadding="8">
+            <tr>
+                <td width="35%">First Name</td>
+                <td><input type="text" name="txt_fname" size="35" id="fname" required /></td>
+            </tr>
+
+            <tr>
+                <td>Last Name</td>
+                <td><input type="text" name="txt_lname" size="35" id="lname" required /></td>
+            </tr>
+
+            <tr>
+                <td>Date of Birth</td>
+                <td><input type="date" name="txt_dob" id="dob" /></td>
+            </tr>
+
+            <tr>
+                <td>Gender</td>
+                <td>
+                    <input type="radio" name="rd_gender" value="Male" /> Male
+                    <input type="radio" name="rd_gender" value="Female" /> Female
+                    <input type="radio" name="rd_gender" value="Other" /> Other
+                </td>
+            </tr>
+
+
+
+            <tr>
+                <td>Department</td>
+                <td>
+                    <select name="sel_department">
+                        <option>-- Select Department --</option>
+                        <option>BCA</option>
+                        <option>B.Sc Computer Science</option>
+                        <option>B.Com Finance</option>
+                        <option>BBA</option>
+                        <option>BA English</option>
+                        <option>MCA</option>
+                        <option>M.Com</option>
+                    </select>
+                </td>
+            </tr>
+
+
+
+
+
+
+            <tr>
+                <td>Password</td>
+                <td><input type="password" name="txt_pwd" size="35" id="password" /></td>
+            </tr>
+
+            <tr>
+                <td>Confirm Password</td>
+                <td><input type="password" name="txt_rpwd" size="35" id="confirm_password" /></td>
+            </tr>
+
+            <tr>
+                <td>Email Address</td>
+                <td><input type="email" name="txt_email" size="35" id="email" /></td>
+            </tr>
+
+            <tr>
+                <td>Mobile Number</td>
+                <td><input type="text" name="txt_phone" size="35" id="phone" /></td>
+            </tr>
+
+
+            <tr>
+                <td>Upload Photo</td>
+                <td><input type="file" name="file_photo" id="photo" /></td>
+            </tr>
+
+            <tr>
+                <td>Security Question</td>
+                <td>
+                    <select name="sel_sqn">
+                        <option>-- Select Question --</option>
+                        <option>What is your favourite colour?</option>
+                        <option>What is your favourite food?</option>
+                        <option>What is your pet's name?</option>
+                        <option>What is your birth place?</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Answer</td>
+                <td><input type="text" name="txt_ans" size="35" /></td>
+            </tr>
+
+            <tr>
+                <td>Address</td>
+                <td>
+                    <textarea name="txt_address" rows="4" cols="35"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Register" name="btn_submit" />
+                    &nbsp;&nbsp;
+                    <input type="reset" value="Clear" name="btn_reset" />
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                  <input type="checkbox" name="chk_terms" required /> I agree to the <a href="#">Terms and Conditions</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+
+</body>
+
+</html>
+<script>
+    const handleSubmit = () => {
+        let fname = document.getElementById("fname").value
+        let lname = document.getElementById("lname").value
+        let dob = document.getElementById("dob").value
+        let email = document.getElementById("email").value
+        let phone = document.getElementById("phone").value
+        let password = document.getElementById("password").value
+        let confirm_password = document.getElementById("confirm_password").value
+
+        if (fname == "" || lname == "" || dob == "" || email == "" || phone == "" || password == "" || confirm_password == "") {
+            alert("Please fill all the fields")
+            return
+        }
+
+        namePattern = /^[A-Za-z ]{2,50}$/
+        emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
+        phonePattern = /^\+91?[6-9]\d{9}$/
+        passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+        datePattern = /^\d{4}-\d{2}-\d{2}$/
+
+        if (!namePattern.test(fname)) {
+            alert("Please enter a valid first name")
+            return
+        }
+        if (!namePattern.test(lname)) {
+            alert("Please enter a valid last name")
+            return
+        }
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address")
+            return
+        }
+        if (!phonePattern.test(phone)) {
+            alert("Please enter a valid mobile number")
+            return
+        }
+        if (!passwordPattern.test(password)) {
+            alert("Please enter a valid password")
+            return
+        }
+        if (password !== confirm_password) {
+            alert("Passwords do not match")
+            return
+        }
+        alert("Form submitted successfully!")
+    }
+</script>
