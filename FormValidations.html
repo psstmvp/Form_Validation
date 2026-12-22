@@ -39,8 +39,6 @@
                 </td>
             </tr>
 
-
-
             <tr>
                 <td>Department</td>
                 <td>
@@ -56,11 +54,6 @@
                     </select>
                 </td>
             </tr>
-
-
-
-
-
 
             <tr>
                 <td>Password</td>
@@ -122,21 +115,22 @@
             </tr>
             <tr>
                 <td colspan="2" align="center">
-                  <input type="checkbox" name="chk_terms" required /> I agree to the <a href="#">Terms and Conditions</a>
+                    <input type="checkbox" name="chk_terms" required /> I agree to the <a href="#">Terms and
+                        Conditions</a>
                 </td>
             </tr>
         </table>
     </form>
-
-
 </body>
 
 </html>
+
 <script>
+    let dob = document.getElementById("dob").max = new Date().toISOString().split("T")[0];
+
     const handleSubmit = () => {
         let fname = document.getElementById("fname").value
         let lname = document.getElementById("lname").value
-        let dob = document.getElementById("dob").value
         let email = document.getElementById("email").value
         let phone = document.getElementById("phone").value
         let password = document.getElementById("password").value
@@ -148,10 +142,8 @@
         }
 
         namePattern = /^[A-Za-z ]{2,50}$/
-        emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
         phonePattern = /^\+91?[6-9]\d{9}$/
         passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
-        datePattern = /^\d{4}-\d{2}-\d{2}$/
 
         if (!namePattern.test(fname)) {
             alert("Please enter a valid first name")
@@ -159,10 +151,6 @@
         }
         if (!namePattern.test(lname)) {
             alert("Please enter a valid last name")
-            return
-        }
-        if (!emailPattern.test(email)) {
-            alert("Please enter a valid email address")
             return
         }
         if (!phonePattern.test(phone)) {
